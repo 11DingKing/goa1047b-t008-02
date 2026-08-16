@@ -93,7 +93,7 @@ func (w PeakWindow) EffectiveCapacity(oversellConfirmed bool) int {
 	if !oversellConfirmed {
 		return w.Capacity
 	}
-	return w.Capacity + int(float64(w.Capacity)*w.OversellRatio/100)
+	return w.Capacity + int(float64(w.Capacity)*w.OversellRatio)
 }
 
 // IsSameRoute returns true when another window serves the same origin/destination pair.
