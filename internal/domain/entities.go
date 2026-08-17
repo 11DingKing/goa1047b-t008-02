@@ -89,11 +89,13 @@ type PeakWindow struct {
 }
 
 // EffectiveCapacity returns the maximum bookable capacity including oversell.
+// OversellRatio is a fraction (e.g. 0.1 == 10%), so a capacity-10 window with
+// a confirmed 10% oversell yields 11 bookable slots.
 func (w PeakWindow) EffectiveCapacity(oversellConfirmed bool) int {
 	if !oversellConfirmed {
 		return w.Capacity
 	}
-	return w.Capacity + int(float64(w.Capacity)*w.OversellRatio/100)
+	return w.Capacity + int(float64(w.Capacity)*w.OversellRatio)
 }
 
 // IsSameRoute returns true when another window serves the same origin/destination pair.

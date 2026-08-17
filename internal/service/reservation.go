@@ -118,7 +118,13 @@ func (s *ReservationService) processWindow(windowID string, ch chan *lockRequest
 			draining := true
 			for draining {
 				select {
-				case r := <-ch:
+				case r, ok := <-ch:
+					if !ok {
+						// Channel closed during shutdown; stop draining and exit
+						// without pushing a nil request onto the heap.
+						timer.Stop()
+						return
+					}
 					heap.Push(pq, r)
 				case <-timer.C:
 					draining = false
